@@ -20,6 +20,8 @@ def main() -> None:
     text = ENTRY.strip()
     assert 1 <= len(text) <= 200, f"entry is {len(text)} chars, must be 1-200"
     assert "\n" not in text, "entry must be a single line"
+    assert text == ENTRY, "entry literal has leading/trailing whitespace"
+    assert all(ch.isprintable() for ch in text), "entry must be printable text"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
