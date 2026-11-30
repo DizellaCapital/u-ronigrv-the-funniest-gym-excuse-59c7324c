@@ -14,3 +14,6 @@ Run `python3 main.py`; it writes the entry to `/output/entry.txt`
 Entry (128 characters):
 
 > I made it to the gym car park at 6am, remembered leg day was yesterday, and drove straight home — the stairs can finish the job.
+
+The program asserts the sealed gate before writing (1–200 characters,
+single line, no stray whitespace, printable text only).
